@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Портфолио | Никитенко Анжелика Сергеевна</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #ffffff;
+            color: #1f2937;
+            line-height: 1.5;
+            scroll-behavior: smooth;
+        }
+
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        header {
+            background-color: rgba(255, 255, 255, 0.96);
+            backdrop-filter: blur(10px);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            border-bottom: 1px solid #eef2f6;
+            padding: 16px 0;
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 40px;
+            flex-wrap: wrap;
+        }
+
+        .nav-link {
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 1rem;
+            color: #1f2937;
+            transition: color 0.2s ease;
+            letter-spacing: -0.2px;
+        }
+
+        .nav-link:hover {
+            color: #2563eb;
+        }
+
+        .hero {
+            background: linear-gradient(rgba(0, 0, 0, 0.55), rgba(0, 0, 0, 0.55)), 
+                        url('images/ЕКТС.jpg') center/cover no-repeat;
+            min-height: 90vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+            padding: 48px 24px;
+        }
+
+        .hero-content {
+            max-width: 900px;
+        }
+
+        .hero-title {
+            font-size: clamp(1.8rem, 5vw, 2.8rem);
+            font-weight: 700;
+            margin-bottom: 24px;
+            line-height: 1.25;
+            letter-spacing: -0.02em;
+        }
+
+        .hero-text {
+            font-size: clamp(1rem, 3vw, 1.25rem);
+            font-weight: 400;
+            max-width: 720px;
+            margin: 0 auto;
+            opacity: 0.95;
+        }
+
+        .section {
+            padding: 80px 0;
+            border-bottom: 1px solid #f0f2f5;
+        }
+
+        .section:last-of-type {
+            border-bottom: none;
+        }
+
+        .section-title {
+            font-size: 2rem;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            margin-bottom: 48px;
+            color: #0a2540;
+            position: relative;
+            display: inline-block;
+        }
+
+        .section-title:after {
+            content: '';
+            position: absolute;
+            bottom: -12px;
+            left: 0;
+            width: 56px;
+            height: 3px;
+            background: #2563eb;
+            border-radius: 4px;
+        }
+
+        .list-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .list-item {
+            font-size: 1rem;
+            line-height: 1.5;
+            padding-left: 8px;
+            border-left: 3px solid #e2e8f0;
+            transition: border 0.2s;
+        }
+
+        .list-item:hover {
+            border-left-color: #2563eb;
+        }
+
+        .gallery-vertical {
+            display: flex;
+            flex-direction: column;
+            gap: 40px;
+            align-items: center;
+        }
+
+        .gallery-image {
+            max-width: 60%;
+            height: auto;
+            display: block;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+            border-radius: 12px;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .gallery-image:hover {
+            transform: scale(1.01);
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+        }
+
+        .footer {
+            background-color: #f8fafc;
+            padding: 48px 0 32px;
+            border-top: 1px solid #e9eef3;
+            text-align: center;
+        }
+
+        .footer-contact {
+            display: flex;
+            justify-content: center;
+            gap: 48px;
+            flex-wrap: wrap;
+            margin-bottom: 28px;
+        }
+
+        .contact-item {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 1.1rem;
+            color: #1f2937;
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+
+        .contact-item i {
+            font-size: 1.3rem;
+            color: #2563eb;
+        }
+
+        .contact-item:hover {
+            color: #2563eb;
+        }
+
+        .copyright {
+            font-size: 0.85rem;
+            color: #5b6e8c;
+            margin-top: 20px;
+        }
+
+        .knowledge-list, .skill-list {
+            list-style: none;
+            padding: 0;
+            max-width: 800px;
+        }
+
+        .knowledge-list li, .skill-list li {
+            margin-bottom: 14px;
+            padding-left: 28px;
+            position: relative;
+            font-size: 1.05rem;
+        }
+
+        .knowledge-list li:before, .skill-list li:before {
+            content: "▹";
+            position: absolute;
+            left: 4px;
+            color: #2563eb;
+            font-weight: 500;
+        }
+
+        @media (max-width: 640px) {
+            .navbar {
+                gap: 24px;
+            }
+            .section {
+                padding: 56px 0;
+            }
+            .section-title {
+                font-size: 1.75rem;
+            }
+            .hero {
+                min-height: 70vh;
+            }
+            .gallery-vertical {
+                gap: 24px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="container">
+        <div class="navbar">
+            <a href="#technical" class="nav-link">Техническая информация</a>
+            <a href="#achievements" class="nav-link">Портфолио</a>
+            <a href="#knowledge" class="nav-link">Знания</a>
+            <a href="#skills" class="nav-link">Умения</a>
+        </div>
+    </div>
+</header>
+
+<main>
+    <section class="hero">
+        <div class="hero-content">
+            <h1 class="hero-title">Министерство образования и молодежной политики Свердловской области</h1>
+            <p class="hero-text">Портфолио студентки ГАПОУ СО "ЕКТС" специальность 09.02.07 "Информационные системы и программирование" группа ПР-42 Никитенко Анжелики Сергеевны</p>
+        </div>
+    </section>
+
+    <section id="technical" class="section">
+        <div class="container">
+            <h2 class="section-title">Перечень ОК, ПК и ДПК 09.02.07</h2>
+            <div class="list-grid">
+                <div class="list-item">ОК 01 Выбирать способы решения задач профессиональной деятельности применительно к различным контекстам;</div>
+                <div class="list-item">ОК 02 Использовать современные средства поиска, анализа и интерпретации информации и информационные технологии для выполнения задач профессиональной деятельности;</div>
+                <div class="list-item">ОК 03 Планировать и реализовывать собственное профессиональное и личностное развитие, предпринимательскую деятельность в профессиональной сфере, использовать знания по правовой и финансовой грамотности в различных жизненных ситуациях;</div>
+                <div class="list-item">ОК 04 Эффективно взаимодействовать и работать в коллективе и команде;</div>
+                <div class="list-item">ОК 05 Осуществлять устную и письменную коммуникацию на государственном языке Российской Федерации с учетом особенностей социального и культурного контекста;</div>
+                <div class="list-item">ОК 06 Проявлять гражданско-патриотическую позицию, демонстрировать осознанное поведение на основе традиционных российских духовно-нравственных ценностей, в том числе с учетом гармонизации межнациональных и межрелигиозных отношений, применять стандарты антикоррупционного поведения;</div>
+                <div class="list-item">ОК 07 Содействовать сохранению окружающей среды, ресурсосбережению, применять знания об изменении климата, принципы бережливого производства, эффективно действовать в чрезвычайных ситуациях;</div>
+                <div class="list-item">ОК 08 Использовать средства физической культуры для сохранения и укрепления здоровья в процессе профессиональной деятельности и поддержания необходимого уровня физической подготовленности;</div>
+                <div class="list-item">ОК 09 Пользоваться профессиональной документацией на государственном и иностранном языках;</div>
+                <div class="list-item">ПК 1.1. Формировать алгоритмы разработки программных модулей в соответствии с техническим заданием;</div>
+                <div class="list-item">ПК 1.2. Разрабатывать программные модули в соответствии с техническим заданием;</div>
+                <div class="list-item">ПК 1.3. Выполнять отладку программных модулей с использованием специализированных программных средств;</div>
+                <div class="list-item">ПК 1.4. Выполнять тестирование программных модулей;</div>
+                <div class="list-item">ПК 1.5. Осуществлять рефакторинг и оптимизацию программного кода;</div>
+                <div class="list-item">ПК 1.6. Разрабатывать модули программного обеспечения для мобильных платформ;</div>
+                <div class="list-item">ПК 2.1. Разрабатывать требования к программным модулям на основе анализа проектной и технической документации на предмет взаимодействия компонент;</div>
+                <div class="list-item">ПК 2.2. Выполнять интеграцию модулей в программное обеспечение;</div>
+                <div class="list-item">ПК 2.3. Выполнять отладку программного модуля с использованием специализированных программных средств;</div>
+                <div class="list-item">ПК 2.4. Осуществлять разработку тестовых наборов и тестовых сценариев для программного обеспечения;</div>
+                <div class="list-item">ПК 2.5. Производить инспектирование компонент программного обеспечения на предмет соответствия стандартам кодирования;</div>
+                <div class="list-item">ПК 4.1. Осуществлять инсталляцию, настройку и обслуживание программного обеспечения компьютерных систем;</div>
+                <div class="list-item">ПК 4.2. Осуществлять измерения эксплуатационных характеристик программного обеспечения компьютерных систем;</div>
+                <div class="list-item">ПК 4.3. Выполнять работы по модификации отдельных компонент программного обеспечения в соответствии с потребностями заказчика;</div>
+                <div class="list-item">ПК 4.4. Обеспечивать защиту программного обеспечения компьютерных систем программными средствами;</div>
+                <div class="list-item">ПК 11.1. Осуществлять сбор, обработку и анализ информации для проектирования баз данных;</div>
+                <div class="list-item">ПК 11.2. Проектировать базу данных на основе анализа предметной области;</div>
+                <div class="list-item">ПК 11.3. Разрабатывать объекты базы данных в соответствии с результатами анализа предметной области;</div>
+                <div class="list-item">ПК 11.4. Реализовывать базу данных в конкретной системе управления базами данных;</div>
+                <div class="list-item">ПК 11.5. Администрировать базы данных;</div>
+                <div class="list-item">ПК 11.6. Защищать информацию в базе данных с использованием технологии защиты информации;</div>
+                <div class="list-item">ДПК 2.1 Использование системного анализа и методологий проектирования (например, унифицированного языка моделирования, программной платформы MVC, фреймворков, шаблонов проектирования);</div>
+                <div class="list-item">ДПК 2.2 Работа с системой контроля версий.</div>
+            </div>
+        </div>
+    </section>
+
+    <section id="achievements" class="section">
+        <div class="container">
+            <h2 class="section-title">Достижения</h2>
+            <div class="gallery-vertical">
+                <img class="gallery-image" src="images/DayKosmonavtiki.jpg">
+                <img class="gallery-image" src="images/DayEarth.jpg">
+                <img class="gallery-image" src="images/Friend.jpg">
+                <img class="gallery-image" src="images/OficeProgram.png">
+                <img class="gallery-image" src="images/PR-32_Diplom_za_ucha.jpg">
+            </div>
+        </div>
+    </section>
+
+    <section id="knowledge" class="section">
+        <div class="container">
+            <h2 class="section-title">Знания</h2>
+            <ul class="knowledge-list">
+                <li>Основные принципы технологии структурного и объектно-ориентированного программирования</li>
+                <li>Системы управления базами данных</li>
+                <li>Системы контроля версий Git</li>
+                <li>Оформление документации на программные продукты</li>
+                <li>Основные принципы технологии структурного и объектно-ориентированного программирования</li>
+            </ul>
+        </div>
+    </section>
+
+    <section id="skills" class="section">
+        <div class="container">
+            <h2 class="section-title">Умения</h2>
+            <ul class="skill-list">
+                <li>Разрабатывать программные модули в предметной области</li>
+                <li>Формировать алгоритмы разработки программных модулей в соответствии с техническим заданием</li>
+                <li>Создавать программы по разработанному алгоритму как отдельный модуль</li>
+                <li>Выполнять тестирование интеграции</li>
+            </ul>
+        </div>
+    </section>
+</main>
+
+<footer class="footer">
+    <div class="container">
+        <div class="footer-contact">
+            <a href="tel:+78005553535" class="contact-item">
+                <i class="fas fa-phone-alt"></i> 
+                <span>+7 (963) 098-71-73</span>
+            </a>
+            <a href="mailto:anzhelika.nikitenko@example.com" class="contact-item">
+                <i class="fas fa-envelope"></i> 
+                <span>nikitenkoangelika@gmail.com</span>
+            </a>
+        </div>
+        <div class="copyright">
+            2026 Никитенко Анжелика Сергеевна — Портфолио студента ЕКТС
+        </div>
+    </div>
+</footer>
+
+<script>
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function(e) {
+            const targetId = this.getAttribute('href');
+            if(targetId === "#" || targetId === "") return;
+            const targetElement = document.querySelector(targetId);
+            if(targetElement) {
+                e.preventDefault();
+                const offsetTop = targetElement.offsetTop - 80;
+                window.scrollTo({
+                    top: offsetTop,
+                    behavior: "smooth"
+                });
+            }
+        });
+    });
+</script>
+</body>
+</html>
