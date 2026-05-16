@@ -122,6 +122,78 @@
             border-radius: 4px;
         }
 
+        /* проекты / мои работы */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 32px;
+        }
+
+        .project-card {
+            background: #f9fafc;
+            border-radius: 20px;
+            padding: 28px;
+            border: 1px solid #edf2f7;
+            transition: transform 0.2s, box-shadow 0.2s;
+            text-decoration: none;
+            display: block;
+            color: inherit;
+        }
+
+        .project-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 20px 30px -12px rgba(0,0,0,0.1);
+            border-color: #2563eb20;
+        }
+
+        .project-title {
+            font-size: 1.4rem;
+            font-weight: 600;
+            margin-bottom: 12px;
+            color: #0a2540;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .project-title i {
+            color: #2563eb;
+            font-size: 1.3rem;
+        }
+
+        .project-desc {
+            color: #4b5563;
+            font-size: 0.95rem;
+            line-height: 1.5;
+            margin-bottom: 16px;
+        }
+
+        .project-tech {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 16px;
+        }
+
+        .tech-tag {
+            background: #eef2ff;
+            padding: 4px 12px;
+            border-radius: 30px;
+            font-size: 0.75rem;
+            font-weight: 500;
+            color: #2563eb;
+        }
+
+        .project-link-icon {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            margin-top: 20px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            color: #2563eb;
+        }
+
         .list-grid {
             display: flex;
             flex-direction: column;
@@ -247,7 +319,8 @@
     <div class="container">
         <div class="navbar">
             <a href="#technical" class="nav-link">Техническая информация</a>
-            <a href="#achievements" class="nav-link">Портфолио</a>
+            <a href="#projects" class="nav-link">Мои работы</a>
+            <a href="#achievements" class="nav-link">Достижения</a>
             <a href="#knowledge" class="nav-link">Знания</a>
             <a href="#skills" class="nav-link">Умения</a>
         </div>
@@ -298,6 +371,68 @@
                 <div class="list-item">ПК 11.6. Защищать информацию в базе данных с использованием технологии защиты информации;</div>
                 <div class="list-item">ДПК 2.1 Использование системного анализа и методологий проектирования (например, унифицированного языка моделирования, программной платформы MVC, фреймворков, шаблонов проектирования);</div>
                 <div class="list-item">ДПК 2.2 Работа с системой контроля версий.</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- НОВЫЙ БЛОК: Мои работы (ссылки на репозитории GitHub) -->
+    <section id="projects" class="section">
+        <div class="container">
+            <h2 class="section-title">Мои работы</h2>
+            <div class="projects-grid">
+                <!-- Карточка проекта 1 — замените ссылку на свою -->
+                <a href="https://github.com/VelvetCakes/VelvelCake.git" target="_blank" class="project-card">
+                    <div class="project-title">
+                        <i class="fab fa-github"></i>
+                        Веб-сайт для заказа десертов
+                    </div>
+                    <div class="project-desc">
+                        Полноценный cайт для малых предприятий занимающихся кондитерским делом.
+                    </div>
+                    <div class="project-tech">
+                        <span class="tech-tag">HTML/CSS</span>
+                        <span class="tech-tag">JavaScript</span>
+                        <span class="tech-tag">PostgreSQL</span>
+                        <span class="tech-tag">C#</span>
+                    </div>
+                    <div class="project-link-icon">
+                        Перейти в репозиторий <i class="fas fa-arrow-right"></i>
+                    </div>
+                </a>
+
+                <!-- Карточка проекта 2 -->
+                <a href="https://github.com/iksoll/Pacman.git" target="_blank" class="project-card">
+                    <div class="project-title">
+                        <i class="fab fa-github"></i>
+                        Игра Pacman
+                    </div>
+                    <div class="project-desc">
+                        Классическая игра Pacman написанная на Python.
+                    </div>
+                    <div class="project-tech">
+                        <span class="tech-tag">Python</span>
+                    </div>
+                    <div class="project-link-icon">
+                        Перейти в репозиторий <i class="fas fa-arrow-right"></i>
+                    </div>
+                </a>
+
+                <!-- Карточка проекта 3 — можете добавить сколько угодно -->
+                <a href="https://github.com/iksoll/Nikitenko_SnakeGame.git" target="_blank" class="project-card">
+                    <div class="project-title">
+                        <i class="fab fa-github"></i>
+                        Игра Змейка
+                    </div>
+                    <div class="project-desc">
+                        Классическая игра Змейка
+                    </div>
+                    <div class="project-tech">
+                        <span class="tech-tag">C++</span>
+                    </div>
+                    <div class="project-link-icon">
+                        Перейти в репозиторий <i class="fas fa-arrow-right"></i>
+                    </div>
+                </a>
             </div>
         </div>
     </section>
